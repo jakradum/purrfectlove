@@ -19,6 +19,7 @@
     "@supabase/supabase-js": "^2.103.0",
     "date-fns": "^4.1.0",
     "dotenv": "^17.4.1",
+    "html-to-image": "^1.11.13",
     "jose": "^6.2.2",
     "leaflet": "^1.9.4",
     "lottie-react": "^2.4.1",

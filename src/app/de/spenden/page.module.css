@@ -9,6 +9,14 @@
   padding: 3rem 2rem 5rem;
 }
 
+.containerTop {
+  padding-bottom: 1rem;
+}
+
+.containerRest {
+  padding-top: 3rem;
+}
+
 .heading {
   font-family: var(--font-outfit);
   font-size: clamp(2rem, 5vw, 2.75rem);
@@ -50,6 +58,7 @@
   margin-bottom: 2.5rem;
   padding-bottom: 2.5rem;
   border-bottom: 1px solid rgba(200, 92, 63, 0.15);
+  scroll-margin-top: 100px;
 }
 
 .section:last-child {
