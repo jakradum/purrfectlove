@@ -3,6 +3,7 @@ import styles from './AdoptPage.module.css';
 import { client } from '@/sanity/lib/client';
 import CatCard from './CatCard';
 import AdoptAnyCatButton from './AdoptAnyCatButton';
+import FosterForm from './FosterForm';
 import contentEN from '@/data/pageContent.en.json';
 import contentDE from '@/data/pageContent.de.json';
 
@@ -40,6 +41,9 @@ export default async function AdoptPage({ locale = 'en' }) {
         <header className={styles.header}>
           <h1 className={styles.heading}>{adoptContent.heading}</h1>
           <p className={styles.subheading}>{adoptContent.subheading}</p>
+          <a href="#foster" className={styles.fosterLink}>
+            {locale === 'de' ? 'Oder werde Pflegestelle' : 'Or foster a cat instead'}
+          </a>
         </header>
 
         {cats.length > 0 ? (
@@ -58,6 +62,7 @@ export default async function AdoptPage({ locale = 'en' }) {
         )}
 
         <AdoptAnyCatButton content={adoptContent} locale={locale} />
+        <FosterForm locale={locale} />
       </div>
     </main>
   );
