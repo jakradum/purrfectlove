@@ -1,0 +1,36 @@
+export default {
+  name: 'fosterInterest',
+  title: 'Foster Application',
+  type: 'document',
+  fields: [
+    { name: 'fosterId', title: 'Foster ID', type: 'string', readOnly: true },
+    { name: 'name', title: 'Name', type: 'string', readOnly: true },
+    { name: 'email', title: 'Email', type: 'string', readOnly: true },
+    { name: 'phone', title: 'Phone', type: 'string', readOnly: true },
+    { name: 'city', title: 'City', type: 'string', readOnly: true },
+    { name: 'catCount', title: 'Cats at home', type: 'number', readOnly: true },
+    { name: 'dogCount', title: 'Dogs at home', type: 'number', readOnly: true },
+    { name: 'reason', title: 'Why they want to foster', type: 'text', rows: 5, readOnly: true },
+    { name: 'locale', title: 'Locale', type: 'string', readOnly: true },
+    { name: 'submittedAt', title: 'Submitted At', type: 'datetime', readOnly: true },
+    { name: 'status', title: 'Status', type: 'string', options: { list: ['new', 'contacted', 'approved', 'not suitable'] } },
+    { name: 'notes', title: 'Notes', type: 'text', rows: 3 },
+    {
+      name: 'isDuplicateOf',
+      title: 'Mark as Duplicate Of',
+      description: 'Set automatically when the same email registers again.',
+      type: 'reference',
+      to: [{ type: 'fosterInterest' }],
+      weak: true,
+      options: { disableNew: true },
+    },
+  ],
+  orderings: [{ title: 'Newest first', name: 'submittedAtDesc', by: [{ field: 'submittedAt', direction: 'desc' }] }],
+  preview: {
+    select: { id: 'fosterId', name: 'name', city: 'city', status: 'status', locale: 'locale', duplicate: 'isDuplicateOf', date: 'submittedAt' },
+    prepare: ({ id, name, city, status, locale, duplicate, date }) => ({
+      title: `${locale === 'de' ? '🇩🇪' : '🇮🇳'} ${id ? `#${id} ` : ''}${name}${duplicate ? ' [REPEAT]' : ''}`,
+      subtitle: `${city || ''} • ${status || 'new'} • ${date ? new Date(date).toLocaleDateString() : ''}`,
+    }),
+  },
+}

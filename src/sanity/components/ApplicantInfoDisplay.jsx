@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useClient } from 'sanity'
 
-function CopyButton({ value }) {
+export function CopyButton({ value }) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {

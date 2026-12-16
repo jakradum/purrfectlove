@@ -24,6 +24,7 @@ import newsletterSubscriber from './newsletterSubscriber'
 import newsletterTheme from './newsletterTheme'
 import newsletterCycleState from './newsletterCycleState'
 import donor from './donor'
+import fosterInterest from './fosterInterest'
 import { localeString, localeText, localeBlock } from './localeFields'
 
 export const schema = {
@@ -57,5 +58,6 @@ export const schema = {
     newsletterTheme,
     newsletterCycleState,
     donor,
+    fosterInterest,
   ]
 }

@@ -1,4 +1,5 @@
 import {ApplicantInfoDisplay} from './components/ApplicantInfoDisplay'
+import {FosterInfoDisplay} from './components/FosterInfoDisplay'
 import {ContactMessageDisplay} from './components/ContactMessageDisplay'
 import {MemberMessageLog} from './components/MemberMessageLog'
 import {DeletionRequestedActions} from './components/DeletionRequestedActions'
@@ -70,6 +71,24 @@ export const structure = (S) =>
                                 .schemaType('application')
                                 .views([
                                   S.view.component(ApplicantInfoDisplay).title('Applicant Info'),
+                                  S.view.form().title('Review & Status')
+                                ])
+                            )
+                        ),
+                      // Foster Applications
+                      S.listItem()
+                        .title('Foster Applications')
+                        .icon(() => '🏠')
+                        .child(
+                          S.documentTypeList('fosterInterest')
+                            .title('Foster Applications')
+                            .defaultOrdering([{ field: 'submittedAt', direction: 'desc' }])
+                            .child((documentId) =>
+                              S.document()
+                                .documentId(documentId)
+                                .schemaType('fosterInterest')
+                                .views([
+                                  S.view.component(FosterInfoDisplay).title('Fosterer Info'),
                                   S.view.form().title('Review & Status')
                                 ])
                             )
