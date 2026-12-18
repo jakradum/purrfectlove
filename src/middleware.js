@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+import { isKnownPublicPath } from '@/lib/routeGuard.mjs';
 
 /**
  * Queries Sanity via the HTTP API (Edge Runtime-compatible — no Node.js SDK).
@@ -67,6 +68,22 @@ export async function middleware(request) {
     '/login', '/privacy', '/join',
     '/profile/privacy', '/care/profile/privacy',
   ];
+
+  // Public website pages only: answer requests for pages that cannot exist with a tiny 404,
+  // before any Supabase or rendering work. The portal, studio and API are left alone.
+  const guardedArea = !isCareDomain && !['care', 'studio', 'api', '_next', '_vercel', '.well-known'].includes(pathname.split('/')[1]) && !pathname.startsWith('/de/care');
+  if (guardedArea && !(await isKnownPublicPath(pathname))) {
+    const de = pathname === '/de' || pathname.startsWith('/de/');
+    const html = `<!doctype html><html lang="${de ? 'de' : 'en'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 - Purrfect Love</title>` +
+      `<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F4F0;color:#2A2A2A;font-family:Georgia,serif;text-align:center">` +
+      `<main><h1 style="font-family:'Trebuchet MS',Arial,sans-serif;color:#C85C3F">404</h1>` +
+      `<p>${de ? 'Diese Seite gibt es nicht.' : 'This page does not exist.'}</p>` +
+      `<p><a href="${de ? '/de' : '/'}" style="color:#2C5F4F">${de ? 'Zur Startseite' : 'Back to the home page'}</a></p></main>`;
+    return new NextResponse(html, {
+      status: 404,
+      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' },
+    });
+  }
 
   const isPublic = PUBLIC_PREFIXES.some(p => pathname === p || pathname.startsWith(p + '/'));
 
@@ -170,9 +187,10 @@ export async function middleware(request) {
   );
 }
 
-// Run middleware on all routes except static files
+// Run middleware on everything except static files, matched by file type. Dotted paths such as
+// /.env or /wp-login.php are NOT excluded: scanners ask for them, and they get the cheap 404.
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)',
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|webmanifest|txt|json|xml|css|js|map|woff2?|ttf|pdf)$).*)',
   ],
 };
