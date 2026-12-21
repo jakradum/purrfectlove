@@ -88,7 +88,7 @@ export default function CardBuilder({ previewOnly = false }) {
       <div className={styles.container}>
         {previewOnly && (
           <p className={styles.previewNote} role="note">
-            Vorschau: Karten können hier noch nicht angefragt werden. Alles andere kannst du ausprobieren.
+            Diese Funktion startet in Kürze. Du kannst die Karte schon gestalten, abschicken ist noch nicht möglich.
           </p>
         )}
         <header className={styles.header}>
