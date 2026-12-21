@@ -51,6 +51,14 @@ export default defineConfig({
       documentTypes: ['faq', 'processStep', 'teamMember'],
     }),
   ],
+  document: {
+    // Personal-data documents stay as drafts so they are never publicly readable.
+    // Removing "publish" stops anyone republishing them by accident.
+    actions: (prev, context) =>
+      ['fosterInterest', 'cardRequest'].includes(context.schemaType)
+        ? prev.filter((action) => action.action !== 'publish')
+        : prev,
+  },
   documentTypes: ['faq', 'processStep', 'teamMember', 'blogPost', 'successStory'],
   form: {
     file: {

@@ -1,4 +1,4 @@
-import { randomInt } from 'crypto'
+import { randomInt, randomUUID } from 'crypto'
 import { Resend } from 'resend'
 import { serverClient, fail, cleanEmail, isEmail, codeDocId, hashCode, tooMany } from '@/lib/fosterCode'
 import { fosterSupportEmail, fosterThanksEmail } from '@/lib/fosterEmail.mjs'
@@ -69,17 +69,21 @@ export async function POST(request) {
     if (active) return fail(`You have already registered your interest (ID #${active.fosterId}). Our team will be in touch.`, 409)
 
     const fosterId = await generateId()
-    const doc = await serverClient.create({
+    // Saved as a draft on purpose: the dataset is publicly readable, but only for published
+    // documents. Drafts need the server key, so these personal details stay private.
+    const docId = randomUUID()
+    await serverClient.create({
+      _id: `drafts.${docId}`,
       _type: 'fosterInterest',
       fosterId,
       ...entry,
       submittedAt: new Date().toISOString(),
       status: 'new',
-      ...(prior.length ? { isDuplicateOf: { _type: 'reference', _ref: prior[0]._id, _weak: true } } : {})
+      ...(prior.length ? { isDuplicateOf: { _type: 'reference', _ref: prior[0]._id.replace(/^drafts\./, ''), _weak: true } } : {})
     })
 
     const from = 'Purrfect Love <no-reply@purrfectlove.org>'
-    const studioUrl = `https://www.purrfectlove.org/studio/structure/purrfectLoveWebsite;catsApplications;fosterInterest;${doc._id}`
+    const studioUrl = `https://www.purrfectlove.org/studio/structure/purrfectLoveWebsite;catsApplications;fosterInterest;${docId}`
     const first = entry.name.split(/\s+/)[0]
     const thanks = fosterThanksEmail(entry, fosterId)
 

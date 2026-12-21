@@ -10,7 +10,7 @@ export function FosterInfoDisplay(props) {
 
   useEffect(() => {
     if (!originalRef) return setOriginalId('')
-    client.fetch('*[_id == $id][0].fosterId', { id: originalRef }).then((id) => setOriginalId(id || ''))
+    client.fetch('*[_id in [$id, $draft]][0].fosterId', { id: originalRef, draft: `drafts.${originalRef}` }).then((id) => setOriginalId(id || ''))
   }, [originalRef, client])
 
   if (!doc) return null

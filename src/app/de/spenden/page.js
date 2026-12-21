@@ -1,6 +1,5 @@
 import BreadcrumbSchema from '@/components/SEO/BreadcrumbSchema';
 import styles from './page.module.css';
-import ECardBuilder from '@/components/ECard/ECardBuilder';
 
 export const metadata = {
   title: 'Spenden - Purrfect Love e.V.',
@@ -57,8 +56,6 @@ export default function SpendenPage() {
           </section>
         </div>
 
-        {/* Seasonal: holiday e-card builder. Remove this line and the import after the holidays. */}
-        <ECardBuilder />
 
         <div className={`${styles.container} ${styles.containerRest}`}>
           <section className={styles.section}>
