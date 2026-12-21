@@ -136,7 +136,8 @@ export default function Footer({ locale = 'en', siteUrl = '' }) {
           </div>
         </div>
 
-        {/* Newsletter */}
+        {/* Newsletter (not offered on the German site) */}
+        {locale !== 'de' && (
         <div className={styles.section}>
           <h3 className={styles.sectionTitle}>{content.newsletter.title}</h3>
           <p className={styles.newsletterDescription}>{content.newsletter.description}</p>
@@ -168,6 +169,7 @@ export default function Footer({ locale = 'en', siteUrl = '' }) {
           )}
           {error && <p className={styles.subscribeError}>{error}</p>}
         </div>
+        )}
       </div>
 
       {/* Bottom Bar */}
