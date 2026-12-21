@@ -1,0 +1,67 @@
+.main {
+  min-height: calc(100vh - 80px);
+  background-color: var(--whisker-cream);
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+  font-family: var(--font-lora);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.container h1 {
+  font-family: var(--font-outfit);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--tabby-brown);
+  margin: 0 0 2rem;
+  line-height: 1.2;
+}
+
+.container h2 {
+  font-family: var(--font-outfit);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--hunter-green);
+  margin: 3rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(200, 92, 63, 0.15);
+}
+
+.container h3 {
+  font-family: var(--font-outfit);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--hunter-green);
+  margin: 2rem 0 0.6rem;
+}
+
+.container h4 {
+  font-family: var(--font-outfit);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+}
+
+.container p {
+  margin: 0 0 1rem;
+}
+
+.container ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.container a {
+  color: var(--tabby-brown);
+  overflow-wrap: anywhere;
+}
+
+.container mark {
+  background: #f9dca4;
+  padding: 0 3px;
+}

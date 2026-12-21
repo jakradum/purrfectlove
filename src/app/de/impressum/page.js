@@ -28,7 +28,7 @@ export default function ImpressumRoute() {
           <h1 className={styles.heading}>Impressum</h1>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Angaben gemäß § 5 TMG</h2>
+            <h2 className={styles.sectionTitle}>Angaben gemäß § 5 DDG</h2>
             <p className={styles.text}>
               <strong>Purrfect Love e.V.</strong><br />
               Heusteigstraße 99<br />
@@ -73,7 +73,8 @@ export default function ImpressumRoute() {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Vorstand</h2>
+            <h2 className={styles.sectionTitle}>Vertreten durch den Vorstand</h2>
+            <p className={styles.text}>Lucia Flamini (Vorsitzende)</p>
             <div className={styles.boardList}>
               <div className={styles.boardMember}>
                 <p className={styles.boardRole}>Vorsitzende</p>
@@ -97,11 +98,21 @@ export default function ImpressumRoute() {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Haftungsausschluss</h2>
+            <h2 className={styles.sectionTitle}>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
             <p className={styles.text}>
-              Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte
-              externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber
-              verantwortlich.
+              Lucia Flamini<br />
+              Heusteigstraße 99<br />
+              70180 Stuttgart
+            </p>
+          </section>
+
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Haftung für Links</h2>
+            <p className={styles.text}>
+              Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen
+              Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr
+              übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder
+              Betreiber der Seiten verantwortlich.
             </p>
           </section>
         </div>

@@ -11,7 +11,7 @@ const STATIC = {
   adopt: ['adopted', 'any-cat', 'feedback'],
   guides: ['faqs', 'onboarding', 'process'],
 }
-const DE_ONLY = ['impressum', 'spenden']
+const DE_ONLY = ['impressum', 'spenden', 'datenschutz', 'karten-vorschau']
 
 const SLUG_TTL_MS = 60_000
 const RECHECK_MS = 10_000
